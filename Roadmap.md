@@ -22,6 +22,8 @@
 - [x] `setup-paper-repo` (skills/setup-paper-repo: template + scaffold.py + github-setup.sh; dogfooded on functor-tdd): turn `~/Documents/functor-tdd/AGENTS.md` into a template (role commandments, general
       okf-style principles: harness-neutral, repo-as-memory, analyse-once, checkpoint/resume), plus the `wiki/` skeleton,
       GitHub labels, milestones and the pinned "Paper status" issue; optionally the okf provenance hook / checker
+- [x] Session hooks in the repo template: resume (SessionStart digest), checkpoint gate (Stop), push and
+      status comment (SessionEnd); harness-neutral scripts in `.paper-craft/hooks/`
 - [ ] `review`: simulated reviewer panel for a target venue → review + concern matrix (→ issues)
 - [ ] `rebuttal`: author response within venue rules, traced to concern IDs
 - [ ] `re-review`: reviewers update scores in light of the rebuttal

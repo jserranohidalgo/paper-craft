@@ -48,25 +48,34 @@ These instructions are for any AI agent, and any human, working in this reposito
 
 ## Starting and ending a session
 
-**Start (resume).** Read these before acting, then report briefly what you see:
-1. the pinned GitHub issue **"Paper status — resume here"**, whose body names the current focus and the
-   next concrete action;
-2. the open issues in the current milestone;
-3. `wiki/index.md`;
-4. the latest report in `quality/`;
-5. any new files in `notes/`.
+Both steps are **automated by hooks**. The scripts live in `.paper-craft/hooks/`, and Claude Code wires them
+through `.claude/settings.json`. Agents in another harness run the same scripts, or follow the same steps,
+by hand.
 
-Do not rebuild context by re-reading raw sources: if it was worth knowing, it is written down.
+**Start (resume).** `.paper-craft/hooks/session-start.sh` prints a digest that takes about 2 s. It shows:
+- the pinned **"Paper status — resume here"** issue (current focus and next action);
+- the open issues of the current milestone;
+- recent commits, by author;
+- changed `notes/`;
+- the number of `\todo{}`s;
+- the latest `quality/` report;
+- the last wiki log entry.
 
-**End (checkpoint).** Before you stop:
-1. Persist everything that exists only in the conversation: findings to the wiki, decisions to
-   `wiki/decisions/`, and new to-dos as issues.
-2. Update the "Paper status" issue body: current focus and next action.
-3. Append to `wiki/log.md`.
-4. Commit with provenance trailers.
+Orient from it, and mention the current focus in your first reply. Read `wiki/index.md` and the relevant
+pages when the task needs them. Do not rebuild context by re-reading raw sources: if it was worth knowing,
+it is written down.
 
-A session that ends without a checkpoint costs the next session, and the other authors, the time to
-re-derive what was lost.
+**End (checkpoint).** `.paper-craft/hooks/stop.sh` is a fast, local gate. When the working tree has
+changed since the session started, it asks the agent once to follow
+[`.paper-craft/checkpoint.md`](.paper-craft/checkpoint.md):
+1. persist conversation-only results to the wiki and issues;
+2. update the status issue *if* the focus or next action changed;
+3. commit your own changes with provenance trailers;
+4. acknowledge anything you deliberately leave uncommitted.
+
+Changes that were already present when the session started never trigger the gate. Finally,
+`.paper-craft/hooks/session-end.sh` pushes the branch and comments the session's commits on the status
+issue, so the agents never push by hand.
 
 ## Methodology: the paper-craft plugin
 

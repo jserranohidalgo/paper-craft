@@ -11,6 +11,10 @@ one. All of its parts are plain files and commands, so the resulting repo works 
 - `template/`: the files to install;
 - `template/.github/workflows/build-paper.yml` and `template/paper/texlive-packages.txt`: CI builds the PDF
   with TinyTeX on every push and PR, and co-authors use the same package list locally;
+- `template/.paper-craft/` and `template/.claude/settings.json`: the session hooks. Resume
+  (`session-start.sh`, a digest of about 2 s injected as context), the checkpoint gate (`stop.sh`, local and fast,
+  pointing to `checkpoint.md`) and session end (`session-end.sh`, which pushes and comments on the status
+  issue). The scripts work with any harness; only `.claude/settings.json` is specific to Claude Code.
 - `scripts/check-latex.sh`: checks whether the LaTeX installation already present is sound and complete,
   before anything is installed;
 - `scripts/scaffold.py`: copies the template and **never overwrites** existing files;
@@ -103,7 +107,15 @@ package is missing, the log says ``File `X.sty' not found``. Find the package wi
 The full set of toolchain lessons is in `references/latex-toolchain.md`: frozen TeX Live releases,
 installing TinyTeX on macOS, the package-hunting loop, acmart's font fallback with no error, and CI.
 
-## 5. Hand over
+## 5. Session hooks
+
+The template installs the hooks. Claude Code asks each user to trust the project's hooks the first time
+(review them with `/hooks`). Test the resume digest with
+`echo '{"session_id":"t"}' | bash .paper-craft/hooks/session-start.sh`. Remind co-authors who use other
+harnesses to run that script at the start of a session, and to follow `.paper-craft/checkpoint.md` at the
+end.
+
+## 6. Hand over
 
 Report to the user:
 - the repo URL;
@@ -118,6 +130,8 @@ Then append a line to the new repo's `wiki/log.md` if the scaffold did not alrea
 
 ## What the template encodes (do not weaken it when adapting)
 
+- **Session protocol automated by hooks**: resume at start, a checkpoint gate on stop, and push plus
+  a summary at session end.
 - **The repo is the memory.** There is no harness memory, and everything is persisted in `wiki/`, in issues
   or in `AGENTS.md`.
 - **Analyse once and persist the full result.** The **session protocol** is: resume from the pinned issue,

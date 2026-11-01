@@ -8,3 +8,5 @@
 *.fdb_latexmk
 *.synctex.gz
 /paper/build/
+/.paper-craft/state/
+.claude/settings.local.json
