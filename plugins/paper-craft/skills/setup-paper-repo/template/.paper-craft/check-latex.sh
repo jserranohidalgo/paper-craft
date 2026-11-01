@@ -6,7 +6,7 @@
 #              Computer Modern without failing)
 #   complete = no file is reported missing
 #
-# usage: check-latex.sh [PAPER_DIR]   (default: ./paper if present, otherwise the template's paper/)
+# usage: check-latex.sh [PAPER_DIR]   (default: the repo's paper/, i.e. ../paper next to .paper-craft/)
 # exit:  0 sound and complete
 #        1 incomplete, and the existing tlmgr can install the missing packages
 #        2 incomplete, and the existing installation cannot be completed (frozen TeX Live year, or no tlmgr)
@@ -14,7 +14,7 @@
 set -uo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
 paper="${1:-}"
-[ -z "$paper" ] && { [ -f paper/main.tex ] && paper=paper || paper="$here/../template/paper"; }
+[ -z "$paper" ] && paper="$here/../paper"
 
 say() { printf '%-22s %s\n' "$1" "$2"; }
 

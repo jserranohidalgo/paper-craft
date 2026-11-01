@@ -24,6 +24,8 @@
       GitHub labels, milestones and the pinned "Paper status" issue; optionally the okf provenance hook / checker
 - [x] Session hooks in the repo template: resume (SessionStart digest), checkpoint gate (Stop), push and
       status comment (SessionEnd); harness-neutral scripts in `.paper-craft/hooks/`
+- [x] Tooling check in setup (`check-tooling.sh`, required vs optional, consequence + fix) and resume
+      completeness reporting (COMPLETE/INCOMPLETE with causes)
 - [ ] `review`: simulated reviewer panel for a target venue → review + concern matrix (→ issues)
 - [ ] `rebuttal`: author response within venue rules, traced to concern IDs
 - [ ] `re-review`: reviewers update scores in light of the rebuttal

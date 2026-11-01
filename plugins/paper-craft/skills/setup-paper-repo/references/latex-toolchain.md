@@ -6,7 +6,7 @@ updated: 2026-11-01
 # LaTeX toolchain for paper repos
 
 ## 0. Check before installing
-Run `scripts/check-latex.sh` first, in the user's shell. A **sound and complete** installation (it builds
+Run `.paper-craft/check-latex.sh` (in the paper repo; in the plugin it lives in the template) first, in the user's shell. A **sound and complete** installation (it builds
 the paper, uses the ACM fonts, and nothing is missing) is used as it is. An incomplete but *current*
 installation is completed with its own `tlmgr`. A new distribution is proposed only if the existing one is
 absent or frozen (an old release, §1), and the user chooses which. On this machine the check reports

@@ -15,12 +15,25 @@ one. All of its parts are plain files and commands, so the resulting repo works 
   (`session-start.sh`, a digest of about 2 s injected as context), the checkpoint gate (`stop.sh`, local and fast,
   pointing to `checkpoint.md`) and session end (`session-end.sh`, which pushes and comments on the status
   issue). The scripts work with any harness; only `.claude/settings.json` is specific to Claude Code.
-- `scripts/check-latex.sh`: checks whether the LaTeX installation already present is sound and complete,
-  before anything is installed;
+- `template/.paper-craft/check-tooling.sh`: checks the tooling that the setup, the session hooks and the build
+  need. Each failure comes with its consequence and fix. `--no-repo` limits it to machine-level checks;
+- `template/.paper-craft/check-latex.sh`: checks whether the LaTeX installation already present is sound and
+  complete, before anything is installed;
 - `scripts/scaffold.py`: copies the template and **never overwrites** existing files;
 - `scripts/github-setup.sh`: idempotent setup of labels, milestones and the status issue.
 
 Paths below are relative to this skill's directory, the folder that contains this `SKILL.md`.
+
+## 0. Check the tooling first
+
+```sh
+bash template/.paper-craft/check-tooling.sh --no-repo
+```
+
+The **required** tools are `bash`, `git` with a user identity, `python3`, and `gh` (installed *and*
+authenticated). Without them the scaffold, the GitHub setup or the session resume cannot work completely.
+Report every `FAIL` together with its fix, and do not continue until the user has fixed it or explicitly
+accepts a degraded setup. `WARN` items, such as LaTeX, are reported but do not block.
 
 ## 1. Gather the parameters
 
@@ -79,7 +92,7 @@ AGENTS.md links into its wiki.
 shell environment, so that PATH is the one they use:
 
 ```sh
-bash scripts/check-latex.sh            # builds a copy of paper/; never builds inside the repo
+bash .paper-craft/check-latex.sh       # run inside the new repo; builds a copy of paper/, never in place
 ```
 
 What it checks:
@@ -115,7 +128,14 @@ The template installs the hooks. Claude Code asks each user to trust the project
 harnesses to run that script at the start of a session, and to follow `.paper-craft/checkpoint.md` at the
 end.
 
-## 6. Hand over
+## 6. Full tooling check in the new repo
+
+Run `bash .paper-craft/check-tooling.sh` inside the new repo. It adds the repo-level checks to the
+machine-level ones: the origin remote, `gh` access to the repo, the upstream, network reachability, read
+access to the plugin wiki, and the hook configuration. Its `RESULT` line predicts whether the session resume
+will be COMPLETE. Include the output in the handover. Co-authors run the same script after cloning.
+
+## 7. Hand over
 
 Report to the user:
 - the repo URL;

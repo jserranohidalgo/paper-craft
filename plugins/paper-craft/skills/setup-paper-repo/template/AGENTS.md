@@ -61,7 +61,11 @@ by hand.
 - the latest `quality/` report;
 - the last wiki log entry.
 
-Orient from it, and mention the current focus in your first reply. Read `wiki/index.md` and the relevant
+Its header says **COMPLETE** or **INCOMPLETE**. If it is INCOMPLETE (no `gh`, no `gh` authentication, no
+access to the repo, offline, no `python3`, no pinned status issue, or a push or comment that failed at the
+end of the previous session), tell the user in your first reply what is missing, what the digest therefore
+could not show, and the fix it gives. Do not present a partial picture as the whole state. Otherwise orient
+from it, and mention the current focus in your first reply. Read `wiki/index.md` and the relevant
 pages when the task needs them. Do not rebuild context by re-reading raw sources: if it was worth knowing,
 it is written down.
 
@@ -76,6 +80,14 @@ changed since the session started, it asks the agent once to follow
 Changes that were already present when the session started never trigger the gate. Finally,
 `.paper-craft/hooks/session-end.sh` pushes the branch and comments the session's commits on the status
 issue, so the agents never push by hand.
+
+**Tooling.** The hooks and the workflow need:
+- **required:** `bash`, `git` (with `user.name` and `user.email` set), `python3`, and `gh`, installed and
+  authenticated with read access to this repo and the plugin repo;
+- **optional:** a current TeX Live for local builds (CI builds the PDF anyway).
+
+Check everything with `bash .paper-craft/check-tooling.sh` after cloning, and whenever the resume reports
+INCOMPLETE.
 
 ## Methodology: the paper-craft plugin
 
