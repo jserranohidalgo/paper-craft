@@ -1,0 +1,28 @@
+# Build the paper PDF on every push and pull request; the PDF is attached as a workflow artifact.
+name: Build paper
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install TinyTeX
+        run: |
+          curl -sL "https://yihui.org/tinytex/install-bin-unix.sh" | sh
+          echo "$HOME/bin" >> "$GITHUB_PATH"
+          echo "$HOME/.TinyTeX/bin/x86_64-linux" >> "$GITHUB_PATH"
+      - name: Install TeX Live packages
+        run: |
+          tlmgr update --self
+          tlmgr install $(grep -v '^#' paper/texlive-packages.txt)
+      - name: Build
+        working-directory: paper
+        run: latexmk -pdf -outdir=build -interaction=nonstopmode -halt-on-error main.tex
+      - uses: actions/upload-artifact@v4
+        with:
+          name: paper-pdf
+          path: paper/build/main.pdf
+          if-no-files-found: error

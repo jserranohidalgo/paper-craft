@@ -1,0 +1,5 @@
+# TeX Live packages needed to build paper/main.tex (acmart, ACM fonts) on a minimal TeX Live / TinyTeX.
+# Install with:  tlmgr install $(grep -v '^#' paper/texlive-packages.txt)
+acmart latexmk
+xstring microtype totpages everyshi environ hyperxmp ncctools cmap caption comment fancyhdr upquote
+libertine newtx inconsolata fontaxes kastrup xkeyval mweights txfonts

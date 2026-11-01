@@ -199,7 +199,7 @@ Never edit a record; a later decision supersedes it under the next number.
 | Path | Contents |
 |---|---|
 | `AGENTS.md` | This file, the single source of agent instructions (`CLAUDE.md` only points here) |
-| `paper/` | LaTeX sources, with `sections/` and `refs.bib` (verified entries only). Build with `latexmk -pdf -outdir=build main.tex` inside `paper/`. |
+| `paper/` | LaTeX sources, with `sections/` and `refs.bib` (verified entries only). Build with `latexmk -pdf -outdir=build main.tex` inside `paper/`. Needs a current TeX Live; with TinyTeX run `tlmgr install $(grep -v '^#' paper/texlive-packages.txt)`. CI (`.github/workflows/build-paper.yml`) builds the PDF on every push and PR and attaches it as an artifact. |
 | `notes/` | The authors' informal notes, which are the input to drafting. They belong to their author: the agent reads them but never rewrites them. |
 | `wiki/` | The paper's LLM-wiki (above) |
 | `reviews/round-NN/` | Reviews, `concerns.md` (the concern × reviewer matrix), `rebuttal.md`, re-reviews |

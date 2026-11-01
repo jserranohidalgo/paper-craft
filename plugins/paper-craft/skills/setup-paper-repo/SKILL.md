@@ -9,6 +9,8 @@ This skill scaffolds a paper repository that follows the paper-craft methodology
 one. All of its parts are plain files and commands, so the resulting repo works with any agent harness:
 
 - `template/`: the files to install;
+- `template/.github/workflows/build-paper.yml` and `template/paper/texlive-packages.txt`: CI builds the PDF
+  with TinyTeX on every push and PR, and co-authors use the same package list locally;
 - `scripts/scaffold.py`: copies the template and **never overwrites** existing files;
 - `scripts/github-setup.sh`: idempotent setup of labels, milestones and the status issue.
 
@@ -65,7 +67,14 @@ gh api -X PUT repos/<owner>/<short>/collaborators/<handle> -f permission=push
 If the paper-craft plugin repo is private, remind the user that co-authors need read access to it, because
 AGENTS.md links into its wiki.
 
-## 4. Hand over
+## 4. Check the build
+
+Run `gh run watch` for the first "Build paper" run. If a package is missing, the log says
+``File `X.sty' not found``. Find the package with `tlmgr search --global --file /X.sty`, add it to
+`paper/texlive-packages.txt`, and push again. Local builds need a *current* TeX Live: an old MacTeX's
+`tlmgr` cannot install from today's repository, and TinyTeX installs into the user's home without sudo.
+
+## 5. Hand over
 
 Report to the user:
 - the repo URL;
