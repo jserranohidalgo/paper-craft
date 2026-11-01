@@ -1,0 +1,92 @@
+---
+name: setup-paper-repo
+description: Set up a git and GitHub repository for writing a computer-science research paper with the paper-craft methodology. It creates a harness-neutral AGENTS.md with the three agent roles (advisor, assistant who drafts and keeps the books, independent reviewer), a project LLM-wiki (literature cards, findings, decision records, glossary, AI-use log), a LaTeX/acmart skeleton, review-round folders, GitHub issue and PR templates, labels, milestones up to the submission deadline, and a pinned "Paper status — resume here" issue for multi-author work. Use it when someone wants to start, scaffold or configure a paper repo, set up a multi-author paper project with GitHub issues as the to-do list, or apply paper-craft to an existing paper repo.
+---
+
+# setup-paper-repo
+
+This skill scaffolds a paper repository that follows the paper-craft methodology, or completes an existing
+one. All of its parts are plain files and commands, so the resulting repo works with any agent harness:
+
+- `template/`: the files to install;
+- `scripts/scaffold.py`: copies the template and **never overwrites** existing files;
+- `scripts/github-setup.sh`: idempotent setup of labels, milestones and the status issue.
+
+Paths below are relative to this skill's directory, the folder that contains this `SKILL.md`.
+
+## 1. Gather the parameters
+
+Ask only for what you cannot infer.
+
+| Parameter | Example | Notes |
+|---|---|---|
+| target directory | `~/Documents/functor-tdd` | Defaults to the current directory if it is empty or already a paper repo. |
+| `--short` | `functor-tdd` | Also used as the GitHub repo name. |
+| `--topic` | one sentence | Ask for the authors' own words. |
+| `--venue-name` | `ICFP 2027 (PACMPL)` | |
+| `--venue-slug` | `icfp` | Must be a page in the plugin's `wiki/venues/`. If the venue has no page yet, say so and offer to create one (the plugin's wiki-ingest process). Use the closest page meanwhile. |
+| `--deadline` | `2027-02-25` | Take it from the venue page when available, and confirm it with the user. |
+| GitHub owner and visibility | `jserranohidalgo`, private | **Default to private.** Paper drafts under double-blind review must not be public. |
+| co-authors' GitHub handles | | Optional. They are invited as collaborators. |
+
+## 2. Scaffold the files
+
+```sh
+python3 -I scripts/scaffold.py <target> --short <short> --topic "<topic>" \
+  --venue-name "<venue name>" --venue-slug <slug> --deadline <YYYY-MM-DD> --dry-run
+```
+
+1. Show the dry-run summary: the files to create, and the files skipped because they already exist.
+2. Run the command again without `--dry-run`.
+3. If the target already had an `AGENTS.md`, it was **not** replaced. Diff it against `template/AGENTS.md`
+   and propose merging the missing sections. Never overwrite it silently.
+4. If the target is not yet a git repo, run `git init`. Make `main` the default branch: with old git, use
+   `git symbolic-ref HEAD refs/heads/main`.
+
+## 3. Create and configure the GitHub repo
+
+Creating a repo and inviting people are outward-facing actions, so **confirm the owner, name and visibility
+first**. Then:
+
+```sh
+git add -A && git commit -m "Scaffold paper repo with paper-craft setup-paper-repo"
+gh repo create <owner>/<short> --private --source=<target> --remote=origin --push
+bash scripts/github-setup.sh <owner>/<short> "<venue name>" <YYYY-MM-DD>
+# optional, per co-author, after confirmation:
+gh api -X PUT repos/<owner>/<short>/collaborators/<handle> -f permission=push
+```
+
+`github-setup.sh` creates the following, and is safe to re-run:
+- **labels**: by kind, section and role;
+- **milestones**: *Framing agreed*, *Draft v1*, *Internal review*, and *Submission &lt;venue&gt;* due on the
+  deadline;
+- the pinned **"Paper status — resume here"** issue.
+
+If the paper-craft plugin repo is private, remind the user that co-authors need read access to it, because
+AGENTS.md links into its wiki.
+
+## 4. Hand over
+
+Report to the user:
+- the repo URL;
+- what was created and what was skipped;
+- the first actions:
+  1. the authors write their first informal notes in `notes/`;
+  2. the agent, as **advisor**, runs a framing session (the one idea, the Heilmeier questions, the paper
+     category) that ends in a decision record;
+  3. the assistant opens issues for the evidence plan.
+
+Then append a line to the new repo's `wiki/log.md` if the scaffold did not already do so, and commit.
+
+## What the template encodes (do not weaken it when adapting)
+
+- **The repo is the memory.** There is no harness memory, and everything is persisted in `wiki/`, in issues
+  or in `AGENTS.md`.
+- **Analyse once and persist the full result.** The **session protocol** is: resume from the pinned issue,
+  and end with a checkpoint.
+- **Three roles**, defined in AGENTS.md and elaborated in the plugin wiki's `roles/` pages:
+  - advisor;
+  - assistant, who drafts from notes with no fabricated substance, using the glossary and provenance
+    trailers;
+  - reviewer, who works in an independent context and uses concern IDs that become issues.
+- **Double-blind hygiene** and an **AI-use log** for venue disclosure.

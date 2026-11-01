@@ -1,0 +1,9 @@
+{
+  "name": "paper-craft",
+  "version": "0.1.0",
+  "description": "Write CS research papers with a scientific methodology: an LLM-wiki of classic writing/reviewing references and venue norms, reviewer simulation, rebuttal, re-review, state-of-the-art search, and a multi-author repo setup with GitHub issues as the ToDo list.",
+  "author": {
+    "name": "Juan Manuel Serrano"
+  },
+  "keywords": ["research", "paper", "writing", "peer-review", "rebuttal", "ICFP", "programming-languages"]
+}

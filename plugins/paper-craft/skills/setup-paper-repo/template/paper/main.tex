@@ -1,0 +1,23 @@
+% Template for ACM PACMPL venues (ICFP, POPL, OOPSLA). Check the venue's call for the exact class options.
+\documentclass[acmsmall,screen,review,anonymous]{acmart}
+\usepackage{xcolor}
+\newcommand{\todo}[1]{{\color{red}[TODO: #1]}}
+
+\begin{document}
+\title{@@PAPER_SHORT@@}
+% Authors are hidden by the 'anonymous' option during review.
+\author{Anonymous}
+\begin{abstract}
+\todo{Abstract: context, gap, idea, result, significance (pc:concepts/title-and-abstract).}
+\end{abstract}
+\maketitle
+
+\input{sections/introduction}
+\input{sections/key-ideas}
+\input{sections/technical}
+\input{sections/related}
+\input{sections/conclusion}
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{refs}
+\end{document}

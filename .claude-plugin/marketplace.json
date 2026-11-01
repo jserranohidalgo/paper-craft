@@ -1,0 +1,20 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "paper-craft",
+  "description": "paper-craft: methodology, knowledge base and skills for writing computer-science research papers (PL / functional programming first: ICFP and similar venues)",
+  "owner": {
+    "name": "Juan Manuel Serrano"
+  },
+  "plugins": [
+    {
+      "name": "paper-craft",
+      "version": "0.1.0",
+      "description": "Write CS research papers with a scientific methodology: an LLM-wiki of classic writing/reviewing references and venue norms, reviewer simulation, rebuttal, re-review, state-of-the-art search, and a multi-author repo setup with GitHub issues as the ToDo list.",
+      "author": {
+        "name": "Juan Manuel Serrano"
+      },
+      "category": "productivity",
+      "source": "./plugins/paper-craft"
+    }
+  ]
+}
