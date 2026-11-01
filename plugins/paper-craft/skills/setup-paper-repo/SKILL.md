@@ -73,6 +73,8 @@ Run `gh run watch` for the first "Build paper" run. If a package is missing, the
 ``File `X.sty' not found``. Find the package with `tlmgr search --global --file /X.sty`, add it to
 `paper/texlive-packages.txt`, and push again. Local builds need a *current* TeX Live: an old MacTeX's
 `tlmgr` cannot install from today's repository, and TinyTeX installs into the user's home without sudo.
+The full set of toolchain lessons is in `references/latex-toolchain.md`: installing TinyTeX on macOS, the
+package-hunting loop, acmart's font fallback with no error, and CI.
 
 ## 5. Hand over
 
