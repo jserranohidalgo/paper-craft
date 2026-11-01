@@ -11,6 +11,8 @@ one. All of its parts are plain files and commands, so the resulting repo works 
 - `template/`: the files to install;
 - `template/.github/workflows/build-paper.yml` and `template/paper/texlive-packages.txt`: CI builds the PDF
   with TinyTeX on every push and PR, and co-authors use the same package list locally;
+- `scripts/check-latex.sh`: checks whether the LaTeX installation already present is sound and complete,
+  before anything is installed;
 - `scripts/scaffold.py`: copies the template and **never overwrites** existing files;
 - `scripts/github-setup.sh`: idempotent setup of labels, milestones and the status issue.
 
@@ -67,14 +69,39 @@ gh api -X PUT repos/<owner>/<short>/collaborators/<handle> -f permission=push
 If the paper-craft plugin repo is private, remind the user that co-authors need read access to it, because
 AGENTS.md links into its wiki.
 
-## 4. Check the build
+## 4. Check the LaTeX installation, then the build
 
-Run `gh run watch` for the first "Build paper" run. If a package is missing, the log says
-``File `X.sty' not found``. Find the package with `tlmgr search --global --file /X.sty`, add it to
-`paper/texlive-packages.txt`, and push again. Local builds need a *current* TeX Live: an old MacTeX's
-`tlmgr` cannot install from today's repository, and TinyTeX installs into the user's home without sudo.
-The full set of toolchain lessons is in `references/latex-toolchain.md`: installing TinyTeX on macOS, the
-package-hunting loop, acmart's font fallback with no error, and CI.
+**Check what is installed before installing anything.** Run this in the paper repo, in the user's real
+shell environment, so that PATH is the one they use:
+
+```sh
+bash scripts/check-latex.sh            # builds a copy of paper/; never builds inside the repo
+```
+
+What it checks:
+- **sound:** the paper builds with no errors and uses the ACM fonts;
+- **complete:** no file is missing;
+- whether the existing `tlmgr` can still install packages (a TeX Live release older than the current one is
+  frozen).
+
+Act on the verdict:
+
+| Verdict (exit code) | Action |
+|---|---|
+| `SOUND_AND_COMPLETE` (0) | Use it. **Install nothing.** |
+| `INCOMPLETE_FIXABLE` (1) | Install the missing packages into **this** installation, from `paper/texlive-packages.txt`. A system-wide MacTeX/TeX Live needs `sudo`, so give the user the command to run (`! sudo tlmgr install …`). |
+| `INCOMPLETE_UNFIXABLE` (2) | The existing TeX Live is too old to complete. Explain why, and **let the user choose**: TinyTeX (user-level, no sudo) or a fresh MacTeX/TeX Live. Never install a second distribution without asking. |
+| `ABSENT` (3) | Same choice as above. |
+
+After any install, run `check-latex.sh` again until it reports `SOUND_AND_COMPLETE`. If the shell's PATH
+needs changing, give the user the line for their shell config; do not edit it silently.
+
+**CI** is independent of the local installation. Run `gh run watch` for the first "Build paper" run. If a
+package is missing, the log says ``File `X.sty' not found``. Find the package with
+`tlmgr search --global --file /X.sty`, add it to `paper/texlive-packages.txt`, and push again.
+
+The full set of toolchain lessons is in `references/latex-toolchain.md`: frozen TeX Live releases,
+installing TinyTeX on macOS, the package-hunting loop, acmart's font fallback with no error, and CI.
 
 ## 5. Hand over
 

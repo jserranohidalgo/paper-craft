@@ -5,6 +5,14 @@ updated: 2026-11-01
 ---
 # LaTeX toolchain for paper repos
 
+## 0. Check before installing
+Run `scripts/check-latex.sh` first, in the user's shell. A **sound and complete** installation (it builds
+the paper, uses the ACM fonts, and nothing is missing) is used as it is. An incomplete but *current*
+installation is completed with its own `tlmgr`. A new distribution is proposed only if the existing one is
+absent or frozen (an old release, §1), and the user chooses which. On this machine the check reports
+TeX Live 2015 as `INCOMPLETE_UNFIXABLE` (missing `acmart.cls`, frozen) and TinyTeX 2026 as
+`SOUND_AND_COMPLETE`.
+
 These lessons were learned while setting up `functor-tdd` (2026-11-01), on macOS with an old MacTeX.
 They apply to any acmart-based (PACMPL / ACM) paper repo.
 
